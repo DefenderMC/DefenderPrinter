@@ -1,0 +1,18 @@
+name: DefenderPrinter
+version: '2.2.0'
+main: smp.defender.printer.DefenderPrinter
+api-version: '1.21'
+description: Printers with paper and ink that print pictures as maps
+depend: [ImageFrame]
+softdepend: [packetevents]
+commands:
+  recipes:
+    description: See the recipes of all the custom items
+    usage: /recipes
+  printer:
+    description: Give a printer, or add a picture for a player
+    usage: "/printer [player] | ink <player> | add <player> <name> <link> | list <player> | remove <player> <name>"
+    permission: defender.printer
+permissions:
+  defender.printer:
+    default: op
