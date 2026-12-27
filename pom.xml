@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>smp.defender</groupId>
     <artifactId>DefenderPrinter</artifactId>
-    <version>2.2.0</version>
+    <version>2.3.0</version>
     <description>A printer that prints pictures as maps, for Paper servers with ImageFrame</description>
 
     <licenses>

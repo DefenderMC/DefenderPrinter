@@ -50,14 +50,16 @@ final class Printer implements Listener {
     private final Screens screens;
     private final Pictures pictures;
     private final Shelf shelf;
+    private final Wall wall;
     private final PrinterScreen screen = new PrinterScreen();
     private final NamespacedKey key, model = new NamespacedKey("stalin", "printer"), sheet = new NamespacedKey("stalin", "printer_sheet");
     private final Map<UUID, Choice> choices = new HashMap<>();
     private final NamespacedKey paperKey, inkKey, jobKey, pageKey, cartridgeKey;
     private final Set<Location> collecting = new HashSet<>();
 
-    Printer(DefenderPrinter plugin, Screens screens) {
+    Printer(DefenderPrinter plugin, Screens screens, Wall wall) {
         this.plugin = plugin;
+        this.wall = wall;
         this.screens = screens;
         key = Keys.of("printer");
         paperKey = Keys.of("paper");
@@ -253,9 +255,10 @@ final class Printer implements Listener {
             stored(b, paperKey), stored(b, inkKey), tray, busy ? job.percent(now) : 0, busy ? job.left(now) : 0, job == null ? null : job.ownerName(), c.note);
     }
 
-    /** Once a second: moves the loading bar, and shows what other players did to the same printer. */
+    /** Once a second: moves the loading bar, shows what other players did to the same printer, and sees who holds a picture. */
     private void refresh() {
         for (Player p : plugin.getServer().getOnlinePlayers()) {
+            wall.check(p);
             if (!(current(p) instanceof Holder h)) continue;
             if (!isPrinter(h.block)) p.closeInventory();
             else if (!state(p, h.block).equals(h.state)) open(p, h.block);
@@ -442,9 +445,9 @@ final class Printer implements Listener {
                     return;
                 }
                 store(b, stored(b, paperKey), stored(b, inkKey), null);
-                MapMaker.give(made, p, job.size());
+                Wall.give(p, wall.item(new Hung.Print(MapMaker.number(made), job.size(), Pictures.name(Path.of(job.file())))), p.getLocation());
                 b.getWorld().playSound(b.getLocation(), "minecraft:entity.item.pickup", SoundCategory.BLOCKS, 0.7f, 1);
-                p.sendActionBar(Component.text("Got it! Put it in item frames.", NamedTextColor.GREEN));
+                p.sendActionBar(Component.text("Got it! Right-click a wall to hang it.", NamedTextColor.GREEN));
             });
         });
         return true;

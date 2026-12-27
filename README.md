@@ -1,6 +1,6 @@
 # DefenderPrinter 🖨️
 
-**A printer for survival Minecraft. Put in paper and ink, pick a picture, and it comes out as maps for your wall. No mods for players.**
+**A printer for survival Minecraft. Put in paper and ink, pick a picture, and hang it on your wall. No mods for players.**
 
 ![The printer, empty and with a page in the tray](docs/printer.png)
 
@@ -10,7 +10,8 @@
 
 ## What it can do
 
-- **Prints your own pictures** as maps, from 1x1 to 5x5
+- **Prints your own pictures**, from 1x1 to 5x5 blocks
+- **Hang them with one click**: no item frames, and a gold line shows where the picture will be
 - **Needs paper and ink**: a cartridge is good for 10 prints
 - **A real screen**: pick the picture and the size, and see how much paper and ink is left
 - **Add a picture in the game**: the button ADD LINK takes a link from Discord, Imgur, ImgBB, Tenor or Giphy
@@ -56,10 +57,12 @@ You can have 10 pictures.
 ### 4. Print it
 
 1. Pick your picture with the arrows.
-2. Pick the size, from 1:1 to 5:5. That is how many item frames wide and high it gets.
+2. Pick the size, from 1:1 to 5:5. That is how many blocks wide and high it gets.
 3. Press **PRINT** and wait a few seconds.
 4. When it is ready, press **COLLECT**. You need a free place in your inventory.
-5. Put item frames on a wall and put the map in.
+5. **Right-click a wall with the picture.** A floor or a ceiling works too. The middle goes where you look. A gold line means that it fits, a red one means that there is no room.
+
+To take it down, punch it. You get it back. Only the player who hung it and admins can do that.
 
 | Size | Paper | Ink | Time |
 |---|---|---|---|
@@ -90,6 +93,10 @@ You can have 10 pictures.
 | "Empty the tray" | There is a finished page in the printer. Its owner has to collect it first |
 | "Not your page" | Only the player who printed it can collect it |
 | "Use a picture link from ..." | The link is from another site. Upload the picture to one of the five and copy that link |
+| "No wall behind a part" | Every part of the picture needs a solid block behind it |
+| "Something is in the way" | The blocks in front of the wall have to be free |
+| "Sneak and right-click to hang it on this block" | You clicked a chest, a door or something like that. Hold Shift |
+| I have maps from an older version | They still work in item frames, and the wood of the frame is hidden |
 | I want to move the printer | Break it. You get the paper back, and it keeps its ink |
 
 ## Commands
@@ -113,7 +120,7 @@ You need Java 21 or newer and Maven.
 mvn package
 ```
 
-The jar is then `target/DefenderPrinter-2.2.0.jar`.
+The jar is then `target/DefenderPrinter-2.3.0.jar`.
 
 ## Good to know
 

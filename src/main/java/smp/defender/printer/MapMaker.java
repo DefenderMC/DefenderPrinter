@@ -2,12 +2,14 @@ package smp.defender.printer;
 
 import com.loohp.imageframe.ImageFrame;
 import com.loohp.imageframe.objectholders.*;
+import com.loohp.imageframe.utils.MapUtils;
 import java.nio.file.Path;
 import java.util.UUID;
-import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.map.MapView;
 
 /** The only class that talks to ImageFrame. */
-final class MapMaker {
+final class MapMaker implements Wall.Maps {
     static String name(Path file, int size) {
         return Pictures.name(file) + "_" + size + "x" + size + "_" + Long.toString(file.toFile().lastModified() / 1000 % 1679616, 36);
     }
@@ -25,8 +27,16 @@ final class MapMaker {
         return map;
     }
 
-    static void give(Object map, Player p, int size) {
-        if (size == 1) ((ImageMap) map).giveMaps(p, ImageFrame.mapItemFormat);
-        else ImageFrame.combinedMapItemHandler.giveCombinedMap((ImageMap) map, p);
+    /** The number that ImageFrame knows the picture by, also after a restart. */
+    static int number(Object map) { return ((ImageMap) map).getImageIndex(); }
+
+    @Override public ItemStack part(int image, int col, int row) {
+        ImageMap map = ImageFrame.imageMapManager.getFromImageId(image);
+        return map == null || col >= map.getWidth() || row >= map.getHeight() ? null : map.getMap(col, row, ImageFrame.mapItemFormat);
+    }
+
+    @Override public boolean isPicture(ItemStack map) {
+        MapView view = MapUtils.getItemMapView(map);
+        return view != null && ImageFrame.imageMapManager.getFromMapView(view) != null;
     }
 }

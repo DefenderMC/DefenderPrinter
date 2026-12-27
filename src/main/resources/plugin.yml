@@ -1,8 +1,8 @@
 name: DefenderPrinter
-version: '2.2.0'
+version: '2.3.0'
 main: smp.defender.printer.DefenderPrinter
 api-version: '1.21'
-description: Printers with paper and ink that print pictures as maps
+description: Printers with paper and ink that print pictures for the wall
 depend: [ImageFrame]
 softdepend: [packetevents]
 commands:

@@ -5,7 +5,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import smp.defender.common.*;
 
-/** Printers that need paper and ink, and print pictures as maps. */
+/** Printers that need paper and ink, and print pictures for the wall. */
 public final class DefenderPrinter extends JavaPlugin {
     private final Inbox inbox = new Inbox();
     private Screens screens;
@@ -17,7 +17,9 @@ public final class DefenderPrinter extends JavaPlugin {
         OldData.copy(this, "pictures");
         screens = new Screens(this);
         recipes = new Recipes(this);
-        printer = new Printer(this, screens);
+        Wall wall = new Wall(this, new MapMaker());
+        getServer().getPluginManager().registerEvents(wall, this);
+        printer = new Printer(this, screens, wall);
         getServer().getPluginManager().registerEvents(printer, this);
     }
 
